@@ -6,13 +6,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Chivo:wght@600&display=swap");
 
 :root {
-  --bg-color: #c9d1e0;
+  --bg-color: #fbfafc;
   --bg-gradient: radial-gradient(
-    circle,
-    rgba(171, 148, 254, 0.116) 0%,
-    hsla(240, 25%, 98%, 1) 100%
+    circle farthest-corner at 12% 0%,
+    #f7f3f5 0%,
+    #fbfafc 28%
   );
-  --font-color: #666;
+  --font-color: #525252;
   --font-faded: #a3a3a3;
   --font-bold: #171717;
   --card-bg: #fafafa;
@@ -35,7 +35,7 @@
   --glow:
     1px 1px 0 #1d875700, 0 0 20px 5px #c0ffe400, inset 2px 2px 0 #d3ffec00;
   --nav-link-color: #666;
-  --page-base: hsl(240, 25%, 98%);
+  --page-base: #fbfafc;
 }
 
 [data-theme="dark"] {
@@ -942,3 +942,179 @@ START DESKTOP MEDIA QUERIES
       0 8px 18px rgba(0, 0, 0, 0.28);
   }
 }
+/* =========================
+   Orb Glass project cards
+   ========================= */
+.project-cards article {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 22px 26px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.86);
+  border: 1px solid #e3def3;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.project-cards article:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.project-cards article img {
+  display: none;
+}
+
+.project-cards article h5 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  color: #a3a3a3;
+}
+
+.project-cards article h5 ion-icon {
+  display: none;
+}
+
+.project-cards article h3 {
+  margin: 0;
+  font-size: 18.72px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #171717;
+}
+
+.project-cards article p {
+  margin: 0;
+  font-size: 14.4px;
+  font-weight: 300;
+  line-height: 20.88px;
+  color: var(--font-color);
+}
+
+.project-cards .btn {
+  align-self: flex-start;
+  width: 166px;
+  max-width: none;
+  height: 44px;
+  margin-top: auto;
+  padding: 0 15px;
+  border-radius: 8px;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  color: #171717;
+  background-color: #f4f2f8;
+  background-image: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+  border: 1px solid #d8d4e2;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 2px #222a3512;
+  transition:
+    background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.55s ease;
+}
+
+.project-cards .btn ion-icon {
+  display: none;
+}
+
+.project-cards .btn::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  background: center / 15px 15px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M8 3l5 5-5 5' fill='none' stroke='%23171717' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.project-cards .btn:hover {
+  color: #171717;
+  background-color: #e7e3f1;
+  background-image: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+  border-color: #c4bed2;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 8px #222a351f;
+}
+
+.project-cards .tag-list {
+  width: 100%;
+  margin: 0;
+  padding: 14px 0 0;
+  gap: 6px;
+  border-top: 1px solid #6051752e;
+}
+
+.project-cards .tag-list li {
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  color: #54597e;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  background-color: transparent;
+  border: 0;
+}
+
+[data-theme="dark"] .project-cards article {
+  background-color: rgba(22, 23, 44, 0.84);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .project-cards article h3 {
+  color: var(--font-bold);
+}
+
+[data-theme="dark"] .project-cards article p {
+  color: var(--font-color);
+}
+
+[data-theme="dark"] .project-cards .btn {
+  color: #f4f2f8;
+  background-color: rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="dark"] .project-cards .btn::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M8 3l5 5-5 5' fill='none' stroke='%23F4F2F8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .project-cards .btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .project-cards .tag-list {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .project-cards .tag-list li {
+  color: #c5c8e0;
+  background-color: transparent;
+  border: 0;
+}
+
+@media (min-width: 768px) {
+  .project-cards article {
+    padding: 29px 32px 32px;
+  }
+}
+

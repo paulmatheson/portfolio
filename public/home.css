@@ -44,6 +44,8 @@
   .hero div:first-of-type {
     grid-area: 1 / 2;
     display: grid;
+    position: relative;
+    overflow: hidden;
     --d: 1px;
     background: radial-gradient(
         circle at var(--d) var(--d),
@@ -51,6 +53,23 @@
         #0000 var(--d)
       )
       0 0 / 16px 16px;
+  }
+
+  .hero div.hero-dots-live:first-of-type {
+    background: none;
+  }
+
+  .hero-dots {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero div:first-of-type img {
+    position: relative;
+    z-index: 1;
   }
 
   .hero img {

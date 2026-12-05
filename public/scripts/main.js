@@ -4,6 +4,7 @@ import { switchTheme } from "./themeSwitch.js?v=2";
 import { initMenu } from "./menuAnimation.js?v=2";
 import "./pageIntro.js";
 import "./nowPlaying.js";
+import { initHeroDots } from "./heroDots.js";
 
 const hmProjList = document.getElementById("hm-project-cards");
 const projectList = document.getElementById("project-list");
@@ -24,5 +25,6 @@ toggleLinks.forEach((link) => {
 });
 
 initMenu(menuButton);
+initHeroDots();
 
 renderProjects(projectsArr, hmProjList, projectList);
