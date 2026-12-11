@@ -14,12 +14,28 @@
                 document.documentElement.removeAttribute("data-intro-boot");
             }, 2000);
         }
+        window.setTimeout(function () {
+            var ready = getComputedStyle(document.documentElement).getPropertyValue("--css-ready");
+            if (!ready.trim()) document.body.style.opacity = "1";
+        }, 2500);
     </script>
-    <link rel="stylesheet" href="style.css?v=8">
+    <style>
+        html { background: #f4f6fa; }
+        html[data-theme="dark"] { background: #020418; }
+        body { opacity: 0; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;400;500;600;700&display=swap">
+        <style>body { opacity: 1; }</style>
+    </noscript>
+    <link rel="stylesheet" href="style.css?v=10">
     <link rel="stylesheet" href="about.css?v=4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 </head>
 
 <body data-page-intro="pending">
