@@ -1,6 +1,6 @@
 const player = document.getElementById("player");
 
-if (player) {
+if (player && document.body.dataset.player !== "spotify") {
   const coverArt = document.getElementById("album-art");
   const artist = document.getElementById("artist");
   const title = document.getElementById("track");

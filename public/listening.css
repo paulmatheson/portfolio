@@ -1,0 +1,457 @@
+.listen {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: 1.25rem 0 4.5rem;
+}
+
+.tile-kicker {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #a3a3a3;
+}
+
+.listen h1 {
+  margin: 0 0 1.6rem;
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--font-bold);
+}
+
+.listen-bento {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1.15fr 1.05fr 1fr;
+  grid-template-areas:
+    "now now recent"
+    "now now recent"
+    "artists tracks playlists";
+}
+
+.listen-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--font-faded);
+}
+
+.tile {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid #e3def3;
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 18px 18px 16px;
+}
+
+.tile,
+.tile:hover {
+  transform: none;
+}
+
+.tile a {
+  padding: 0;
+}
+
+.tile-now { grid-area: now; }
+.tile-recent { grid-area: recent; }
+.tile-artists { grid-area: artists; }
+.tile-tracks { grid-area: tracks; }
+.tile-playlists { grid-area: playlists; }
+
+.tile-now {
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px 22px;
+  text-align: center;
+}
+
+.live-art-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  flex-shrink: 0;
+}
+
+.live-art,
+.live-art-empty {
+  width: 148px;
+  height: 148px;
+  border-radius: 12px;
+  display: block;
+  object-fit: cover;
+  background: #eeeef1;
+  box-shadow:
+    0 0 0 1px rgba(34, 42, 53, 0.08),
+    0 1px 3px rgba(34, 42, 53, 0.12);
+}
+
+.live-spotify,
+.live-spotify:hover {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #1db954;
+  line-height: 0;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px rgba(34, 42, 53, 0.06);
+}
+
+.live-spotify svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.live-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.live-title {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--font-bold);
+  text-decoration: none;
+}
+
+.live-title:hover {
+  text-decoration: underline;
+}
+
+.live-artist,
+.live-status {
+  margin: 6px 0 0;
+  color: var(--font-faded);
+}
+
+.live-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.tile-now.is-idle .live-status {
+  font-style: italic;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cfcfd9;
+  flex-shrink: 0;
+}
+
+.tile-now.is-playing .live-dot {
+  background: #34c759;
+}
+
+.live-bars {
+  display: flex;
+  gap: 5px;
+  align-items: flex-end;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.tile-now.is-idle .live-bars {
+  display: none;
+}
+
+.live-bars span {
+  width: 5px;
+  border-radius: 3px;
+  background: #c7c7cc;
+  transform-origin: bottom;
+}
+
+.live-bars span:nth-child(1) { height: 40%; }
+.live-bars span:nth-child(2) { height: 70%; }
+.live-bars span:nth-child(3) { height: 55%; }
+.live-bars span:nth-child(4) { height: 90%; }
+.live-bars span:nth-child(5) { height: 62%; }
+
+.tile-now.is-playing .live-bars span {
+  animation: live-bar 0.9s ease-in-out infinite;
+}
+
+.tile-now.is-playing .live-bars span:nth-child(1) { animation-duration: 0.7s; }
+.tile-now.is-playing .live-bars span:nth-child(2) { animation-duration: 0.95s; animation-delay: 0.1s; }
+.tile-now.is-playing .live-bars span:nth-child(3) { animation-duration: 0.8s; animation-delay: 0.05s; }
+.tile-now.is-playing .live-bars span:nth-child(4) { animation-duration: 1.05s; animation-delay: 0.15s; }
+.tile-now.is-playing .live-bars span:nth-child(5) { animation-duration: 0.85s; animation-delay: 0.08s; }
+
+@keyframes live-bar {
+  0% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1.08); }
+  100% { transform: scaleY(0.7); }
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0.85rem 0 0;
+  color: var(--font-bold);
+}
+
+.stat-num {
+  font-size: clamp(2.4rem, 4vw, 3.15rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-unit,
+.stat-sub {
+  color: var(--font-faded);
+}
+
+.stat-unit {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.stat-sub,
+.stat-note {
+  margin: 0.45rem 0 0;
+}
+
+.stat-sub {
+  font-size: 1rem;
+}
+
+.stat-note {
+  margin-top: 0.7rem;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--font-faded);
+}
+
+.rank,
+.tracks {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.rank li + li,
+.tracks li + li {
+  margin-top: 12px;
+}
+
+.rank li,
+.tracks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rank-n,
+.track-n,
+.rank-plays,
+.track-plays {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--font-faded);
+}
+
+.rank-n,
+.track-n {
+  width: 1ch;
+  flex-shrink: 0;
+}
+
+.rank-name,
+.track-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.rank-name a,
+.track-title a,
+.live-title {
+  color: var(--font-bold);
+  text-decoration: none;
+}
+
+.rank-name a:hover,
+.track-title a:hover {
+  text-decoration: underline;
+}
+
+.rank-name,
+.track-title,
+.track-artist {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rank-name,
+.track-title {
+  font-weight: 500;
+  color: var(--font-bold);
+}
+
+.track-artist {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--font-faded);
+}
+
+.rank-plays,
+.track-plays {
+  flex-shrink: 0;
+}
+
+.rank-track {
+  display: block;
+  height: 4px;
+  margin: 6px 0 0 1.7rem;
+  border-radius: 99px;
+  background: #eceaf3;
+  overflow: hidden;
+}
+
+.rank-fill {
+  display: block;
+  height: 100%;
+  width: var(--bar, 0%);
+  border-radius: inherit;
+  background: #3d4f86;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: rank-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes rank-grow {
+  to { transform: scaleX(1); }
+}
+
+.tracks img,
+.track-art-empty,
+.rank img,
+.rank-art-empty {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #eeeef1;
+  box-shadow: 0 0 0 1px rgba(34, 42, 53, 0.08);
+}
+
+.rank img,
+.rank-art-empty {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+[data-theme="dark"] .tile {
+  background: rgba(22, 23, 44, 0.84);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .live-art,
+[data-theme="dark"] .live-art-empty,
+[data-theme="dark"] .tracks img,
+[data-theme="dark"] .track-art-empty,
+[data-theme="dark"] .rank img,
+[data-theme="dark"] .rank-art-empty {
+  background: #2a2a38;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .live-spotify {
+  background: #16172c;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .live-bars span {
+  background: #d5d5dc;
+}
+
+[data-theme="dark"] .tile-now.is-idle .live-dot {
+  background: #6f6f7a;
+}
+
+[data-theme="dark"] .rank-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .rank-fill {
+  background: #c5d0ea;
+}
+
+@media (max-width: 860px) {
+  .listen-bento {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "now now"
+      "recent recent"
+      "artists artists"
+      "tracks tracks"
+      "playlists playlists";
+  }
+}
+
+@media (max-width: 560px) {
+  .listen-bento {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "now"
+      "recent"
+      "artists"
+      "tracks"
+      "playlists";
+  }
+
+  .live-art-wrap,
+  .live-art,
+  .live-art-empty {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-now.is-playing .live-bars span,
+  .rank-fill {
+    animation: none;
+  }
+
+  .rank-fill {
+    transform: none;
+  }
+}

@@ -3,5 +3,6 @@
 .netlify
 
 .env
+.env.spotify
 script_test.js
 node_modules/
