@@ -212,6 +212,7 @@ footer {
 }
 
 .now-playing {
+  position: relative;
   justify-self: end;
   box-sizing: border-box;
   display: flex;
@@ -269,6 +270,30 @@ footer {
   display: block;
   width: 16px;
   height: 16px;
+}
+
+.now-playing .listen-link,
+.now-playing .listen-link:hover {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: block;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  color: #a3a3a3;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.now-playing .listen-link:hover {
+  color: #3d4f86;
+}
+
+.now-playing .listen-link svg {
+  display: block;
+  width: 14px;
+  height: 14px;
 }
 
 .now-playing .meta {
@@ -407,6 +432,16 @@ footer {
   color: #1db954;
   text-decoration: none;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .now-playing .listen-link,
+[data-theme="dark"] .now-playing .listen-link:hover {
+  color: #a3a3a3;
+  text-decoration: none;
+}
+
+[data-theme="dark"] .now-playing .listen-link:hover {
+  color: #fff;
 }
 
 .now-playing .bar:nth-child(1) {

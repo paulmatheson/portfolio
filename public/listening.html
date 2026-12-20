@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>What I've been listening to | Paul Matheson's Portfolio</title>
+    <script>
+        const savedTheme = localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.setAttribute("data-intro-boot", "");
+            window.setTimeout(function () {
+                document.documentElement.removeAttribute("data-intro-boot");
+            }, 2000);
+        }
+        window.setTimeout(function () {
+            var ready = getComputedStyle(document.documentElement).getPropertyValue("--css-ready");
+            if (!ready.trim()) document.body.style.opacity = "1";
+        }, 2500);
+    </script>
+    <style>
+        html { background: #f4f6fa; }
+        html[data-theme="dark"] { background: #020418; }
+        body { opacity: 0; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;400;500;600;700&display=swap">
+        <style>body { opacity: 1; }</style>
+    </noscript>
+    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="listening.css?v=3">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="75e95fd7-2f47-48d9-b32e-570eca7efa2e"></script>
+</head>
+
+<body data-page-intro="pending" data-player="spotify">
+    <nav>
+        <a href="index.html" data-intro>
+            <div id="logo"></div>
+            <span>Paul Matheson</span>
+        </a>
+
+        <button class="menu-button" id="menu-button" type="button" data-intro aria-expanded="false"
+            aria-controls="slideNav" aria-label="Menu">
+            <span class="bar1"></span>
+            <span class="bar2"></span>
+            <span class="bar3"></span>
+        </button>
+
+        <div class="sidebar" id="slideNav" role="dialog" aria-modal="true" aria-label="Menu">
+            <div class="sidebar-links" id="sidebar-links">
+                <a href="index.html" class="item">Home</a>
+                <a href="about.html?v=4" class="item">About</a>
+                <a href="projects.html" class="item">Projects</a>
+                <a href="http://blog.paulmatheson.net" class="item" target="_blank">Writing <ion-icon
+                        name="open-outline"></ion-icon></a>
+                <a href="https://photos.paulmatheson.net" class="item" target="_blank" rel="noopener">Photos <ion-icon
+                        name="open-outline"></ion-icon></a>
+                <ul id="socialIcons">
+                    <li>
+                        <a href="https://github.com/paulmatheson" target="_blank">
+                            <ion-icon name="logo-github"></ion-icon>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://codepen.io/illpill/" target="_blank">
+                            <ion-icon name="logo-codepen"></ion-icon>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/mathesonpaul/" target="_blank">
+                            <ion-icon name="logo-linkedin"></ion-icon>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/illpill_photo/" target="_blank">
+                            <ion-icon name="logo-instagram"></ion-icon>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://twitter.com/illpill" target="_blank">
+                            <ion-icon name="logo-twitter"></ion-icon>
+                        </a>
+                    </li>
+                </ul>
+                <a class="theme-toggle-link">
+                    <ion-icon name="sunny-outline" id="theme-toggle-icon"></ion-icon>
+                </a>
+            </div>
+        </div>
+        <div class="header-nav">
+            <ul class="nav-links" data-intro-controls>
+                <li><a href="about.html?v=4">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="https://photos.paulmatheson.net" target="_blank" rel="noopener">Photos <ion-icon
+                            name="open-outline"></ion-icon></a></li>
+                <li><a href="http://blog.paulmatheson.net" target="_blank">Writing <ion-icon
+                            name="open-outline"></ion-icon></a></li>
+                <a class="theme-toggle-link">
+                    <ion-icon name="sunny-outline" id="theme-toggle-icon"></ion-icon>
+                </a>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="listen">
+        <header class="listen-intro">
+            <h1 data-intro>What I've been listening to</h1>
+        </header>
+        <div id="listen-bento" class="listen-bento" data-intro aria-live="polite">
+            <p class="listen-status">Loading Spotify…</p>
+        </div>
+    </main>
+
+    <footer data-intro>
+        <span class="footer-credit">© 2026 Paul Matheson</span>
+        <ul class="footer-links">
+            <li><a href="https://github.com/paulmatheson" target="_blank" rel="noopener">GitHub<ion-icon name="open-outline" aria-hidden="true"></ion-icon></a></li>
+            <li><a href="https://www.linkedin.com/in/mathesonpaul/" target="_blank" rel="noopener">LinkedIn<ion-icon name="open-outline" aria-hidden="true"></ion-icon></a></li>
+            <li><a href="https://twitter.com/illpill" target="_blank" rel="noopener">Twitter<ion-icon name="open-outline" aria-hidden="true"></ion-icon></a></li>
+            <li><a href="https://www.instagram.com/illpill_photo/" target="_blank" rel="noopener">Instagram<ion-icon name="open-outline" aria-hidden="true"></ion-icon></a></li>
+        </ul>
+        <div id="player" class="now-playing idle" hidden>
+            <span class="art-wrap">
+                <img class="album-art" alt="" id="album-art">
+                <a class="spotify-mark" id="spotify-link" href="https://open.spotify.com" target="_blank" rel="noopener" aria-label="Search this track on Spotify">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                    </svg>
+                </a>
+            </span>
+            <div class="meta">
+                <a id="track-link" href="#" target="_blank" rel="noopener"><span class="track" id="track"></span></a>
+                <div class="artist" id="artist"></div>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    <span class="status-text" id="status-text"></span>
+                </div>
+            </div>
+            <div class="visualizer" aria-hidden="true">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <a class="listen-link" href="listening.html" aria-label="Listening">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4.5 11.5 11.5 4.5M6.5 4.5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+    </footer>
+    <script type="module" src="scripts/main.js?v=7"></script>
+    <script type="module" src="scripts/listening.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
